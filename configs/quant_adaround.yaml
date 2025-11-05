@@ -1,0 +1,28 @@
+base_config: base.yaml
+model_config: lstm_small.yaml
+
+experiment:
+  run_name: "adaround_ptq"
+
+training:
+  epochs: 0
+
+quantization:
+  cell_based: true
+  method: "adaround"
+  bits: 8
+  activation_bits: 8
+  per_channel: true
+  symmetric: true
+  calibrate_steps: 256
+  rounding_iters: 1000
+  rounding_reg: 0.0001
+  base_checkpoint: "runs/baseline/best.ckpt"
+  quantize_embedding: false
+
+logging:
+  backend: clearml
+  clearml:
+    project_name: lstm-int8-quant
+    task_name: adaround_qat_imdb
+    tags: [int8, imdb, adaround]

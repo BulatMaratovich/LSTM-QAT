@@ -1,0 +1,26 @@
+base_config: base.yaml
+model_config: lstm_small.yaml
+
+experiment:
+  run_name: "apot_qat"
+
+training:
+  epochs: 12
+
+quantization:
+  cell_based: true
+  method: "apot"
+  bits: 8
+  activation_bits: 8
+  per_channel: true
+  symmetric: true
+  apot_m: 2
+  apot_k: 4
+  quantize_embedding: false
+
+logging:
+  backend: clearml
+  clearml:
+    project_name: lstm-int8-quant
+    task_name: apot_qat_imdb
+    tags: [int8, imdb, apot]

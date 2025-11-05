@@ -1,0 +1,166 @@
+{
+  "checkpoint": "runs/adaround_ptq/best.ckpt",
+  "config": {
+    "_metadata": {
+      "loaded_from": "/home/bulat/Documents/EDLM/QAT/configs/quant_adaround.yaml"
+    },
+    "callbacks": {
+      "early_stopping": {
+        "enabled": false,
+        "min_delta": 0.001,
+        "patience": 3
+      }
+    },
+    "data": {
+      "batch_size": 64,
+      "label_column": "label",
+      "num_workers": 4,
+      "shuffle": true,
+      "test_split": 0.1,
+      "text_column": "text",
+      "tokenizer": {
+        "lowercase": true,
+        "max_length": 200,
+        "min_freq": 2,
+        "vocab_size": 20000
+      },
+      "val_split": 0.1
+    },
+    "experiment": {
+      "deterministic": true,
+      "device": "cuda",
+      "run_name": "adaround_ptq",
+      "seed": 42
+    },
+    "logging": {
+      "backend": "clearml",
+      "clearml": {
+        "project_name": "lstm-int8-quant",
+        "tags": [
+          "int8",
+          "imdb",
+          "adaround"
+        ],
+        "task_name": "adaround_qat_imdb"
+      }
+    },
+    "model": {
+      "bidirectional": false,
+      "cell_based": false,
+      "classifier_dropout": 0.0,
+      "dropout": 0.2,
+      "embed_dim": 128,
+      "hidden_dim": 256,
+      "num_layers": 1,
+      "vocab_size": 20000
+    },
+    "optimization": {
+      "betas": [
+        0.9,
+        0.999
+      ],
+      "lr": 0.001,
+      "optimizer": "adam",
+      "scheduler": null,
+      "scheduler_factor": 0.5,
+      "scheduler_patience": 3,
+      "weight_decay": 0.0
+    },
+    "paths": {
+      "base_checkpoint": null,
+      "checkpoints_dir": "runs",
+      "data_dir": "data",
+      "dataset_path": "data/imdb.csv",
+      "dataset_source": "huggingface",
+      "format": "csv",
+      "huggingface": {
+        "cache_dir": ".cache/hf_datasets",
+        "config_name": null,
+        "name": "imdb",
+        "split_test": "test",
+        "split_train": "train"
+      },
+      "results_dir": "results",
+      "tokenizer_path": null
+    },
+    "quantization": {
+      "activation_bits": 8,
+      "alpha_init": 6.0,
+      "base_checkpoint": "runs/baseline/best.ckpt",
+      "bits": 8,
+      "calibrate_steps": 256,
+      "cell_based": true,
+      "method": "adaround",
+      "per_channel": true,
+      "qdrop_p": 0.2,
+      "quantize_embedding": false,
+      "rounding_iters": 1000,
+      "rounding_reg": 0.0001,
+      "symmetric": true
+    },
+    "training": {
+      "epochs": 0,
+      "eval_interval": 1,
+      "grad_clip": 1.0,
+      "log_interval": 50,
+      "save_best": true
+    }
+  },
+  "history": [
+    {
+      "epoch": 0,
+      "train": {},
+      "val": {
+        "accuracy": 0.848,
+        "confusion_matrix": [
+          [
+            1055,
+            195
+          ],
+          [
+            185,
+            1065
+          ]
+        ],
+        "f1": 0.848605577689243,
+        "loss": 0.5548345007002353,
+        "roc_auc": 0.9109152
+      }
+    },
+    {
+      "test": {
+        "accuracy": 0.83972,
+        "confusion_matrix": [
+          [
+            10553,
+            1947
+          ],
+          [
+            2060,
+            10440
+          ]
+        ],
+        "f1": 0.8389922449471612,
+        "loss": 0.565446444008204,
+        "roc_auc": 0.9091884767999999
+      }
+    }
+  ],
+  "run_name": "adaround_ptq",
+  "test": {
+    "accuracy": 0.83972,
+    "confusion_matrix": [
+      [
+        10553,
+        1947
+      ],
+      [
+        2060,
+        10440
+      ]
+    ],
+    "f1": 0.8389922449471612,
+    "loss": 0.565446444008204,
+    "roc_auc": 0.9091884767999999
+  }
+}

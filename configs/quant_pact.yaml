@@ -1,0 +1,26 @@
+base_config: base.yaml
+model_config: lstm_small.yaml
+
+experiment:
+  run_name: "pact_qat"
+
+training:
+  epochs: 12
+
+quantization:
+  cell_based: true
+  method: "pact"
+  bits: 8
+  activation_bits: 8
+  per_channel: false
+  symmetric: false
+  alpha_init: 6.0
+  activation_signed: true
+  quantize_embedding: false
+
+logging:
+  backend: clearml
+  clearml:
+    project_name: lstm-int8-quant
+    task_name: pact_qat_imdb
+    tags: [int8, imdb, pact]

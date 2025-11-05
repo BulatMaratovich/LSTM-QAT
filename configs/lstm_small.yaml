@@ -1,0 +1,16 @@
+base_config: base.yaml
+
+model:
+  embed_dim: 128
+  hidden_dim: 256
+  num_layers: 1
+  dropout: 0.2
+  bidirectional: false
+  cell_based: false
+
+logging:
+  backend: clearml
+  clearml:
+    project_name: lstm-int8-quant
+    task_name: base_small_qat_imdb
+    tags: [fp32, imdb]

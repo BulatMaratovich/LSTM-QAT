@@ -1,0 +1,25 @@
+base_config: base.yaml
+model_config: lstm_small.yaml
+
+experiment:
+  run_name: "qdrop_qat"
+
+training:
+  epochs: 12
+
+quantization:
+  cell_based: true
+  method: "qdrop"
+  bits: 8
+  activation_bits: 8
+  per_channel: false
+  symmetric: true
+  qdrop_p: 0.2
+  quantize_embedding: false
+
+logging:
+  backend: clearml
+  clearml:
+    project_name: lstm-int8-quant
+    task_name: quant_qat_imdb
+    tags: [int8, imdb, quant]

@@ -1,0 +1,17 @@
+base_config: configs/base.yaml
+experiment:
+  run_name: optuna_best
+model:
+  embed_dim: 128
+  hidden_dim: 192
+  num_layers: 3
+  bidirectional: false
+  dropout: 0.24387864219551791
+  cell_based: false
+data:
+  batch_size: 32
+  tokenizer:
+    max_length: 400
+optimization:
+  lr: 0.0005404785882511737
+  weight_decay: 2.6630914638494114e-06
