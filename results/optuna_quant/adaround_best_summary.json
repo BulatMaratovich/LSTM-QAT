@@ -1,0 +1,32 @@
+{
+  "method": "adaround",
+  "best_trial": 13,
+  "best_value": 0.6564,
+  "params": {
+    "quantize_embedding": false,
+    "per_channel": true,
+    "bits": 6,
+    "activation_bits": 6,
+    "symmetric": false,
+    "rounding_iters": 1000,
+    "rounding_reg": 2.612293672226505e-05,
+    "calibrate_steps": 320
+  },
+  "test_metrics": {
+    "loss": 1.4227857518074152,
+    "accuracy": 0.62392,
+    "f1": 0.6183013965573239,
+    "roc_auc": 0.6611439232,
+    "confusion_matrix": [
+      [
+        7983,
+        4517
+      ],
+      [
+        4885,
+        7615
+      ]
+    ]
+  },
+  "trials_csv": "results/optuna_quant/adaround_trials.csv"
+}

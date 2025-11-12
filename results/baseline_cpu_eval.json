@@ -1,0 +1,29 @@
+{
+  "model": "baseline_fp32",
+  "checkpoint": "runs/baseline/best.ckpt",
+  "device": "cpu",
+  "split": "test",
+  "metrics": {
+    "loss": 0.5654111771899111,
+    "accuracy": 0.83976,
+    "f1": 0.8390259583701679,
+    "roc_auc": 0.9091970015999999,
+    "confusion_matrix": [
+      [
+        10554,
+        1946
+      ],
+      [
+        2060,
+        10440
+      ]
+    ]
+  },
+  "inference": {
+    "total_samples": 25000,
+    "total_time_sec": 40.0136135570001,
+    "throughput_samples_per_sec": 624.7873605413582,
+    "avg_latency_sec_per_sample": 0.0014813378930546282,
+    "median_latency_sec_per_sample": 0.0013249098437455586
+  }
+}

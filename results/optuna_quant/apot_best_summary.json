@@ -1,0 +1,31 @@
+{
+  "method": "apot",
+  "best_trial": 14,
+  "best_value": 0.8604,
+  "params": {
+    "quantize_embedding": false,
+    "per_channel": true,
+    "bits": 6,
+    "activation_bits": 8,
+    "symmetric": false,
+    "apot_m": 1,
+    "apot_k": 2
+  },
+  "test_metrics": {
+    "loss": 0.7602798675027345,
+    "accuracy": 0.83596,
+    "f1": 0.8361631576844712,
+    "roc_auc": 0.9110072703999998,
+    "confusion_matrix": [
+      [
+        10434,
+        2066
+      ],
+      [
+        2035,
+        10465
+      ]
+    ]
+  },
+  "trials_csv": "results/optuna_quant/apot_trials.csv"
+}

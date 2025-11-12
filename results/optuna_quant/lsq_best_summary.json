@@ -1,0 +1,32 @@
+{
+  "method": "lsq",
+  "best_trial": 25,
+  "best_value": 0.8584,
+  "params": {
+    "quantize_embedding": true,
+    "per_channel": false,
+    "bits": 8,
+    "activation_bits": 8,
+    "symmetric": true,
+    "alpha_init": 6.951330160994413,
+    "activation_symmetric": true,
+    "activation_per_channel": false
+  },
+  "test_metrics": {
+    "loss": 0.7486965879988488,
+    "accuracy": 0.82788,
+    "f1": 0.831062777276118,
+    "roc_auc": 0.9013961248,
+    "confusion_matrix": [
+      [
+        10113,
+        2387
+      ],
+      [
+        1916,
+        10584
+      ]
+    ]
+  },
+  "trials_csv": "results/optuna_quant/lsq_trials.csv"
+}

@@ -1,0 +1,32 @@
+{
+  "method": "lsq",
+  "best_trial": 43,
+  "best_value": 0.8828,
+  "params": {
+    "quantize_embedding": false,
+    "per_channel": false,
+    "bits": 8,
+    "activation_bits": 8,
+    "symmetric": false,
+    "alpha_init": 5.959950411168773,
+    "activation_symmetric": true,
+    "activation_per_channel": true
+  },
+  "test_metrics": {
+    "loss": 0.3710477493007851,
+    "accuracy": 0.8644,
+    "f1": 0.8588205897051474,
+    "roc_auc": 0.9250353568,
+    "confusion_matrix": [
+      [
+        11299,
+        1201
+      ],
+      [
+        2189,
+        10311
+      ]
+    ]
+  },
+  "trials_csv": "results/quant_hpo/lsq_trials.csv"
+}

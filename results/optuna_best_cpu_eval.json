@@ -1,0 +1,29 @@
+{
+  "model": "optuna_best_fp32",
+  "checkpoint": "runs/optuna_best/best.ckpt",
+  "device": "cpu",
+  "split": "test",
+  "metrics": {
+    "loss": 0.3888346455500597,
+    "accuracy": 0.8698,
+    "f1": 0.8664067309665504,
+    "roc_auc": 0.94253976,
+    "confusion_matrix": [
+      [
+        11190,
+        1310
+      ],
+      [
+        1945,
+        10555
+      ]
+    ]
+  },
+  "inference": {
+    "total_samples": 25000,
+    "total_time_sec": 132.78345145299954,
+    "throughput_samples_per_sec": 188.2764736601916,
+    "avg_latency_sec_per_sample": 0.005174367900455596,
+    "median_latency_sec_per_sample": 0.00462199076562797
+  }
+}

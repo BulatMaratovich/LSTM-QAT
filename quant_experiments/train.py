@@ -88,6 +88,8 @@ def train_epoch(
         batch = move_batch_to_device(batch, device)
         optimizer.zero_grad()
         outputs = model(batch["input_ids"], batch.get("lengths"))
+        outputs = torch.nan_to_num(outputs, nan=0.5, posinf=1.0, neginf=0.0)
+        outputs = torch.clamp(outputs, 1e-6, 1 - 1e-6)
         loss = criterion(outputs, batch["labels"])
         loss.backward()
         if grad_clip and grad_clip > 0:

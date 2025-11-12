@@ -1,0 +1,31 @@
+{
+  "method": "pact",
+  "best_trial": 24,
+  "best_value": 0.8864,
+  "params": {
+    "quantize_embedding": true,
+    "per_channel": false,
+    "bits": 8,
+    "activation_bits": 6,
+    "symmetric": false,
+    "alpha_init": 5.621186610102006,
+    "activation_signed": true
+  },
+  "test_metrics": {
+    "loss": 0.551141247534386,
+    "accuracy": 0.84328,
+    "f1": 0.8465575311349574,
+    "roc_auc": 0.9163527520000001,
+    "confusion_matrix": [
+      [
+        10274,
+        2226
+      ],
+      [
+        1692,
+        10808
+      ]
+    ]
+  },
+  "trials_csv": "results/optuna_quant/pact_trials.csv"
+}

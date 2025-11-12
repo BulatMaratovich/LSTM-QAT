@@ -1,0 +1,30 @@
+{
+  "model": "lsq_qat",
+  "quant_method": "lsq",
+  "checkpoint": "runs/lsq_qat/best.ckpt",
+  "device": "cpu",
+  "split": "test",
+  "metrics": {
+    "loss": 0.5620122792585122,
+    "accuracy": 0.83996,
+    "f1": 0.8428947265088154,
+    "roc_auc": 0.8627858944000001,
+    "confusion_matrix": [
+      [
+        10266,
+        2234
+      ],
+      [
+        1767,
+        10733
+      ]
+    ]
+  },
+  "inference": {
+    "total_samples": 25000,
+    "total_time_sec": 41.372875371999726,
+    "throughput_samples_per_sec": 604.2606363520836,
+    "avg_latency_sec_per_sample": 0.0015311185520536718,
+    "median_latency_sec_per_sample": 0.0013833997500114492
+  }
+}

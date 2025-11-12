@@ -1,0 +1,30 @@
+{
+  "model": "qdrop_qat",
+  "quant_method": "qdrop",
+  "checkpoint": "runs/qdrop_qat/best.ckpt",
+  "device": "cpu",
+  "split": "test",
+  "metrics": {
+    "loss": 0.678634623746814,
+    "accuracy": 0.84308,
+    "f1": 0.8426078234704112,
+    "roc_auc": 0.9142838976000001,
+    "confusion_matrix": [
+      [
+        10576,
+        1924
+      ],
+      [
+        1999,
+        10501
+      ]
+    ]
+  },
+  "inference": {
+    "total_samples": 25000,
+    "total_time_sec": 40.36564088100022,
+    "throughput_samples_per_sec": 619.3386121058045,
+    "avg_latency_sec_per_sample": 0.001508246533615707,
+    "median_latency_sec_per_sample": 0.0013512060000095971
+  }
+}

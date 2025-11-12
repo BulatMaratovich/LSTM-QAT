@@ -84,12 +84,18 @@ def _copy_config(base_cfg: Dict[str, Any]) -> Dict[str, Any]:
 
 
 def sample_quant_params(method: str, trial: Trial) -> Dict[str, Any]:
+    quantize_embedding = trial.suggest_categorical("quantize_embedding", [False, True])
+    per_channel = trial.suggest_categorical("per_channel", [False, True])
+    if quantize_embedding and per_channel:
+        trial.set_user_attr("adjusted_per_channel", True)
+        per_channel = False
+
     params: Dict[str, Any] = {
         "bits": trial.suggest_categorical("bits", [8, 6]),
         "activation_bits": trial.suggest_categorical("activation_bits", [8, 6]),
-        "per_channel": trial.suggest_categorical("per_channel", [False, True]),
+        "per_channel": per_channel,
         "symmetric": trial.suggest_categorical("symmetric", [True, False]),
-        "quantize_embedding": trial.suggest_categorical("quantize_embedding", [False, True]),
+        "quantize_embedding": quantize_embedding,
         "cell_based": True,
     }
 
@@ -368,6 +374,7 @@ def main() -> None:
         study.optimize(
             lambda trial: objective(trial, method, base_config, args, device),
             n_trials=args.trials,
+            catch=(RuntimeError,),
         )
 
         best_trial = study.best_trial

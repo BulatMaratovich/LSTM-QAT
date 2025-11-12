@@ -1,0 +1,87 @@
+experiment:
+  seed: 42
+  run_name: apot_best
+  device: cuda
+  deterministic: true
+paths:
+  data_dir: data
+  dataset_source: huggingface
+  dataset_path: data/imdb.csv
+  format: csv
+  huggingface:
+    name: imdb
+    config_name: null
+    cache_dir: .cache/hf_datasets
+    split_train: train
+    split_test: test
+  checkpoints_dir: runs
+  results_dir: results
+  tokenizer_path: null
+  base_checkpoint: runs/baseline/best.ckpt
+data:
+  text_column: text
+  label_column: label
+  batch_size: 64
+  num_workers: 4
+  val_split: 0.1
+  test_split: 0.1
+  shuffle: true
+  tokenizer:
+    vocab_size: 20000
+    max_length: 200
+    lowercase: true
+    min_freq: 2
+model:
+  vocab_size: 20000
+  embed_dim: 128
+  hidden_dim: 256
+  num_layers: 1
+  dropout: 0.2
+  bidirectional: false
+  cell_based: false
+  classifier_dropout: 0.0
+optimization:
+  optimizer: adam
+  lr: 0.001
+  weight_decay: 0.0
+  betas:
+  - 0.9
+  - 0.999
+  scheduler: null
+  scheduler_patience: 3
+  scheduler_factor: 0.5
+training:
+  epochs: 12
+  grad_clip: 1.0
+  log_interval: 50
+  eval_interval: 1
+  save_best: true
+quantization:
+  method: apot
+  bits: 6
+  activation_bits: 8
+  per_channel: true
+  symmetric: false
+  quantize_embedding: false
+  calibrate_steps: 128
+  qdrop_p: 0.2
+  alpha_init: 6.0
+  rounding_iters: 500
+  rounding_reg: 0.0001
+  cell_based: true
+  apot_m: 1
+  apot_k: 2
+  base_checkpoint: runs/baseline/best.ckpt
+logging:
+  backend: null
+  clearml:
+    project_name: lstm-int8-quant
+    task_name: null
+    tags: []
+callbacks:
+  early_stopping:
+    enabled: false
+    patience: 3
+    min_delta: 0.001
+_metadata:
+  loaded_from: /home/bulat/Documents/EDLM/QAT/configs/base.yaml

@@ -1,0 +1,31 @@
+{
+  "method": "pact",
+  "best_trial": 1,
+  "best_value": 0.8856,
+  "params": {
+    "quantize_embedding": true,
+    "per_channel": false,
+    "bits": 8,
+    "activation_bits": 6,
+    "symmetric": false,
+    "alpha_init": 8.393537018805022,
+    "activation_signed": true
+  },
+  "test_metrics": {
+    "loss": 0.31720456735366753,
+    "accuracy": 0.86876,
+    "f1": 0.8671713695801789,
+    "roc_auc": 0.9395967488000001,
+    "confusion_matrix": [
+      [
+        11009,
+        1491
+      ],
+      [
+        1790,
+        10710
+      ]
+    ]
+  },
+  "trials_csv": "results/quant_hpo/pact_trials.csv"
+}

@@ -1,4 +1,4 @@
-base_config: configs/base.yaml
+base_config: ../../configs/base.yaml
 experiment:
   run_name: optuna_best
 model:

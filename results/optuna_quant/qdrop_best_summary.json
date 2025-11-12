@@ -1,0 +1,30 @@
+{
+  "method": "qdrop",
+  "best_trial": 20,
+  "best_value": 0.8612,
+  "params": {
+    "quantize_embedding": false,
+    "per_channel": true,
+    "bits": 6,
+    "activation_bits": 8,
+    "symmetric": true,
+    "qdrop_p": 0.4254843039113135
+  },
+  "test_metrics": {
+    "loss": 0.6215906227793535,
+    "accuracy": 0.82872,
+    "f1": 0.8336182778986634,
+    "roc_auc": 0.9064280288000001,
+    "confusion_matrix": [
+      [
+        9991,
+        2509
+      ],
+      [
+        1773,
+        10727
+      ]
+    ]
+  },
+  "trials_csv": "results/optuna_quant/qdrop_trials.csv"
+}

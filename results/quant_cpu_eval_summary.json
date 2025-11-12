@@ -1,0 +1,152 @@
+[
+  {
+    "model": "lsq_qat",
+    "quant_method": "lsq",
+    "checkpoint": "runs/lsq_qat/best.ckpt",
+    "device": "cpu",
+    "split": "test",
+    "metrics": {
+      "loss": 0.5620122792585122,
+      "accuracy": 0.83996,
+      "f1": 0.8428947265088154,
+      "roc_auc": 0.8627858944000001,
+      "confusion_matrix": [
+        [
+          10266,
+          2234
+        ],
+        [
+          1767,
+          10733
+        ]
+      ]
+    },
+    "inference": {
+      "total_samples": 25000,
+      "total_time_sec": 41.372875371999726,
+      "throughput_samples_per_sec": 604.2606363520836,
+      "avg_latency_sec_per_sample": 0.0015311185520536718,
+      "median_latency_sec_per_sample": 0.0013833997500114492
+    }
+  },
+  {
+    "model": "pact_qat",
+    "quant_method": "pact",
+    "checkpoint": "runs/pact_qat/best.ckpt",
+    "device": "cpu",
+    "split": "test",
+    "metrics": {
+      "loss": 0.6873877973431517,
+      "accuracy": 0.84648,
+      "f1": 0.8452793678948641,
+      "roc_auc": 0.9168461824,
+      "confusion_matrix": [
+        [
+          10678,
+          1822
+        ],
+        [
+          2016,
+          10484
+        ]
+      ]
+    },
+    "inference": {
+      "total_samples": 25000,
+      "total_time_sec": 46.20678838799995,
+      "throughput_samples_per_sec": 541.0460426306663,
+      "avg_latency_sec_per_sample": 0.0017444967147776564,
+      "median_latency_sec_per_sample": 0.0015402403281257193
+    }
+  },
+  {
+    "model": "apot_qat",
+    "quant_method": "apot",
+    "checkpoint": "runs/apot_qat/best.ckpt",
+    "device": "cpu",
+    "split": "test",
+    "metrics": {
+      "loss": 0.46253068916633,
+      "accuracy": 0.84496,
+      "f1": 0.8456760630673674,
+      "roc_auc": 0.9186953184,
+      "confusion_matrix": [
+        [
+          10504,
+          1996
+        ],
+        [
+          1880,
+          10620
+        ]
+      ]
+    },
+    "inference": {
+      "total_samples": 25000,
+      "total_time_sec": 38.9364662450007,
+      "throughput_samples_per_sec": 642.0716210529225,
+      "avg_latency_sec_per_sample": 0.00145144964097638,
+      "median_latency_sec_per_sample": 0.001336152765631482
+    }
+  },
+  {
+    "model": "qdrop_qat",
+    "quant_method": "qdrop",
+    "checkpoint": "runs/qdrop_qat/best.ckpt",
+    "device": "cpu",
+    "split": "test",
+    "metrics": {
+      "loss": 0.678634623746814,
+      "accuracy": 0.84308,
+      "f1": 0.8426078234704112,
+      "roc_auc": 0.9142838976000001,
+      "confusion_matrix": [
+        [
+          10576,
+          1924
+        ],
+        [
+          1999,
+          10501
+        ]
+      ]
+    },
+    "inference": {
+      "total_samples": 25000,
+      "total_time_sec": 40.36564088100022,
+      "throughput_samples_per_sec": 619.3386121058045,
+      "avg_latency_sec_per_sample": 0.001508246533615707,
+      "median_latency_sec_per_sample": 0.0013512060000095971
+    }
+  },
+  {
+    "model": "adaround_ptq",
+    "quant_method": "adaround",
+    "checkpoint": "runs/adaround_ptq/best.ckpt",
+    "device": "cpu",
+    "split": "test",
+    "metrics": {
+      "loss": 0.5654360080123557,
+      "accuracy": 0.83968,
+      "f1": 0.8389455918990597,
+      "roc_auc": 0.9091871199999999,
+      "confusion_matrix": [
+        [
+          10553,
+          1947
+        ],
+        [
+          2061,
+          10439
+        ]
+      ]
+    },
+    "inference": {
+      "total_samples": 25000,
+      "total_time_sec": 39.29678583900022,
+      "throughput_samples_per_sec": 636.1843460283377,
+      "avg_latency_sec_per_sample": 0.0014609022176705643,
+      "median_latency_sec_per_sample": 0.0012784624062618377
+    }
+  }
+]

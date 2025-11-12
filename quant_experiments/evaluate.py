@@ -64,6 +64,8 @@ def evaluate_model(
         for batch in dataloader:
             batch = move_batch_to_device(batch, device)
             outputs = model(batch["input_ids"], batch.get("lengths"))
+            outputs = torch.nan_to_num(outputs, nan=0.5, posinf=1.0, neginf=0.0)
+            outputs = torch.clamp(outputs, 1e-6, 1 - 1e-6)
             loss = criterion(outputs, batch["labels"])
             losses.append(loss.item())
             probs.append(outputs.cpu().numpy())
