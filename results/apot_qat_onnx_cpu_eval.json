@@ -1,0 +1,30 @@
+{
+  "model": "apot_qat",
+  "quant_method": "apot",
+  "checkpoint": "runs/apot_qat/best.ckpt",
+  "device": "cpu-onnx",
+  "split": "test",
+  "metrics": {
+    "loss": 0.6078447699546814,
+    "accuracy": 0.844,
+    "f1": 0.8444976076555024,
+    "roc_auc": 0.8826897152,
+    "confusion_matrix": [
+      [
+        10510,
+        1990
+      ],
+      [
+        1910,
+        10590
+      ]
+    ]
+  },
+  "inference": {
+    "total_samples": 25000.0,
+    "total_time_sec": 22.03353243299989,
+    "throughput_samples_per_sec": 1134.6342251756778,
+    "avg_latency_sec_per_sample": 0.00066477747636005,
+    "median_latency_sec_per_sample": 0.0005522647031241945
+  }
+}

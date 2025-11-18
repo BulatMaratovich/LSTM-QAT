@@ -1,0 +1,30 @@
+{
+  "model": "adaround_ptq",
+  "quant_method": "adaround",
+  "checkpoint": "runs/adaround_ptq/best.ckpt",
+  "device": "cpu-onnx",
+  "split": "test",
+  "metrics": {
+    "loss": 0.722496509552002,
+    "accuracy": 0.84144,
+    "f1": 0.8389796084166057,
+    "roc_auc": 0.897125936,
+    "confusion_matrix": [
+      [
+        10709,
+        1791
+      ],
+      [
+        2173,
+        10327
+      ]
+    ]
+  },
+  "inference": {
+    "total_samples": 25000.0,
+    "total_time_sec": 21.476819117000105,
+    "throughput_samples_per_sec": 1164.045749224153,
+    "avg_latency_sec_per_sample": 0.0006484246182799324,
+    "median_latency_sec_per_sample": 0.0005592452500025047
+  }
+}

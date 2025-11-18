@@ -1,0 +1,30 @@
+{
+  "model": "pact_qat",
+  "quant_method": "pact",
+  "checkpoint": "runs/pact_qat/best.ckpt",
+  "device": "cpu-onnx",
+  "split": "test",
+  "metrics": {
+    "loss": 0.7108177542686462,
+    "accuracy": 0.84564,
+    "f1": 0.8437082337693896,
+    "roc_auc": 0.8829761184,
+    "confusion_matrix": [
+      [
+        10725,
+        1775
+      ],
+      [
+        2084,
+        10416
+      ]
+    ]
+  },
+  "inference": {
+    "total_samples": 25000.0,
+    "total_time_sec": 20.184373717999733,
+    "throughput_samples_per_sec": 1238.5819024796324,
+    "avg_latency_sec_per_sample": 0.0006210269413600872,
+    "median_latency_sec_per_sample": 0.000549761406254845
+  }
+}

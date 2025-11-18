@@ -1,17 +1,17 @@
-# LSTM-QAT: Quantized IMDB Sentiment Models
+# LSTM-QAT: квантизованные модели анализа тональности IMDB
 
-This project trains and evaluates an LSTM sentiment classifier on the IMDB reviews dataset and benchmarks a suite of INT8 quantization strategies (LSQ, PACT, APoT, QDrop, AdaRound PTQ). It includes:
+Этот проект обучает и оценивает LSTM‑классификатор тональности на датасете IMDB и сравнивает несколько стратегий квантизации до INT8 (LSQ, PACT, APoT, QDrop, AdaRound PTQ). Репозиторий включает:
 
-- unified training/evaluation code for FP32 and quantized variants,
-- Optuna-driven neural architecture search for the FP32 teacher,
-- per-model CPU inference benchmarking with latency/throughput metrics,
-- comparison utilities (`scripts/compare_cpu_metrics.py`, `scripts/export_results.py`) to build slides-ready tables.
+- единый код обучения/оценки для FP32 и «квантизованных» вариантов,
+- поиск архитектуры (NAS) для FP32‑«учителя» на базе Optuna,
+- бенчмаркинг инференса на CPU с измерением латентности и пропускной способности,
+- утилиты сравнения (`scripts/compare_cpu_metrics.py`, `scripts/export_results.py`) для построения таблиц и графиков.
 
-The repository targets PyTorch 2.1+, runs on CPU or CUDA, and supports optional ClearML logging.
+Цель — PyTorch 2.1+, запуск на CPU или CUDA, при желании — логирование в ClearML.
 
 ---
 
-## Quick Start
+## Быстрый старт
 
 ```bash
 python -m venv .venv
@@ -19,80 +19,80 @@ source .venv/bin/activate
 pip install --upgrade pip
 pip install -r requirements.txt
 
-# baseline FP32 (small, 1-layer)
+# базовый FP32 (маленькая, 1‑слойная модель)
 python -m quant_experiments.train --config configs/lstm_small.yaml
 
-# best FP32 architecture discovered by Optuna
+# лучшая FP32‑архитектура, найденная Optuna
 python -m quant_experiments.train --config results/optuna/lstm_nas_best_config_20251104_002115.yaml
 
-# quantization-aware training
+# quantization‑aware training (QAT)
 python -m quant_experiments.train --config configs/quant_lsq.yaml
 python -m quant_experiments.train --config configs/quant_pact.yaml
 python -m quant_experiments.train --config configs/quant_apot.yaml
 python -m quant_experiments.train --config configs/quant_qdrop.yaml
 
-# post-training quantization baseline
+# post‑training квантизация (AdaRound PTQ)
 python -m quant_experiments.train --config configs/quant_adaround.yaml
 ```
 
-Helper scripts:
+Вспомогательные скрипты:
 
 ```bash
-# run baseline + all quant configs in one go (adjust dataset paths first)
+# запустить baseline + все квант‑конфиги (сначала поправьте пути к данным)
 ./scripts/run_all.sh
 
-# sweep LSTM architecture / optimizer hyper-parameters
+# поиск архитектуры LSTM и гиперпараметров оптимизатора
 python scripts/optuna_lstm_nas.py --trials 360 --epochs 8 --base-config configs/base.yaml
 
-# collate metrics.json files into CSV/PNG charts
+# собрать results/*.json в CSV/PNG‑графики
 python scripts/export_results.py
 
-# aggregate CPU benchmarking logs into CSV + Markdown tables
+# агрегировать CPU‑бенчмарки в CSV + Markdown‑таблицу
 python scripts/compare_cpu_metrics.py
 ```
 
 ---
 
-## Repository Layout
+## Структура репозитория
 
-```
+```text
 .
-├── configs/                     # Baseline + quant YAML configs (with base_config chaining)
-├── docker/                      # Dockerfile for fully reproducible runs
-├── quant_experiments/           # Training/evaluation/quantization modules
-│   ├── data.py                  # IMDB loading (HF or local CSV), tokenization
-│   ├── models.py                # SentimentLSTM (standard + gate-level variant)
-│   ├── train.py / evaluate.py   # Main CLIs
-│   ├── quant/                   # LSQ, PACT, APoT, QDrop, AdaRound strategies
-│   └── utils.py                 # Config loader, logging, RNG seeding, helpers
-├── results/                     # JSON metrics, Optuna artifacts, comparison tables
-├── runs/                        # Saved checkpoints + tokenizers
-├── scripts/                     # NAS, export, benchmarking utilities
+├── configs/                     # Базовые и квант‑конфиги (с base_config‑цепочками)
+├── docker/                      # Dockerfile для воспроизводимых запусков
+├── quant_experiments/           # Модули обучения, оценки и квантизации
+│   ├── data.py                  # Загрузка IMDB (HF или локальный CSV), токенизация
+│   ├── models.py                # SentimentLSTM (обычный и «gate‑level» варианты)
+│   ├── train.py / evaluate.py   # Основные CLI‑точки
+│   ├── quant/                   # Стратегии LSQ, PACT, APoT, QDrop, AdaRound
+│   └── utils.py                 # Загрузка конфигов, логирование, фиксация сидов и т.п.
+├── results/                     # JSON‑метрики, артефакты Optuna, сводные таблицы
+├── runs/                        # Чекпоинты моделей + токенизаторы
+├── scripts/                     # NAS, экспорт, бенчмаркинг
 └── README.md
 ```
 
 ---
 
-## Dataset & Tokenizer
+## Датасет и токенизатор
 
-- Default source: HuggingFace `imdb` dataset (`configs/base.yaml` sets `paths.dataset_source: huggingface`). The first run downloads to `.cache/hf_datasets/`; subsequent runs reuse the cache.
-- To use a local CSV/Parquet, set `paths.dataset_source: local` and point `paths.dataset_path` / `paths.format` accordingly (expects `text` & `label` columns).
-- Tokenizer: simple whitespace/regex tokenizer capped at `vocab_size=20_000`, `max_length=200` (or 400 in the Optuna best config), lowercase normalization, `min_freq=2`. Saved to `runs/<run_name>/tokenizer.npz` and restored automatically.
+- Источник по умолчанию: датасет HuggingFace `imdb` (в `configs/base.yaml` стоит `paths.dataset_source: huggingface`). Первый запуск скачивает данные в `.cache/hf_datasets/`, дальше используется кэш.
+- Локальные данные: установите `paths.dataset_source: local` и укажите `paths.dataset_path` / `paths.format` (ожидаются колонки `text` и `label`).
+- Токенизатор: простой whitespace/regex‑токенизатор с ограничениями `vocab_size=20_000`, `max_length=200` (или 400 в лучшем Optuna‑конфиге), `min_freq=2`, приведение к нижнему регистру. Сохраняется в `runs/<run_name>/tokenizer.npz` и автоматически подгружается при оценке.
 
 ---
 
-## Training & Evaluation
+## Обучение и оценка
 
-### Training
+### Обучение
 
-- `quant_experiments.train` accepts any YAML config. Configs can reference a `base_config` (see `configs/base.yaml`) so you only override deltas.
-- All runs use `experiment.seed` (default 42) and deterministic cuDNN settings for reproducibility.
-- Checkpoints + tokenizer snapshots live under `runs/<run_name>/`.
-- Metrics history and final results are written to `results/<run_name>.json`.
+- `quant_experiments.train` принимает любой YAML‑конфиг; можно указать `base_config` (см. `configs/base.yaml`), чтобы переопределять только нужные поля.
+- Для воспроизводимости используются `experiment.seed` (по умолчанию 42) и детерминированные настройки cuDNN.
+- Чекпоинты и снимки токенизатора лежат в `runs/<run_name>/`.
+- История метрик и итоговые результаты сохраняются в `results/<run_name>.json`.
 
-### Evaluation / CPU Benchmark
+### Оценка и бенчмарк на CPU (PyTorch)
 
-To evaluate a checkpoint on the test split and capture CPU latency/throughput:
+Оценка чекпоинта на тестовой выборке с подсчётом метрик + подготовка JSON для CPU‑бенчмарка:
 
 ```bash
 python -m quant_experiments.evaluate \
@@ -100,66 +100,113 @@ python -m quant_experiments.evaluate \
   --checkpoint runs/lsq_qat/best.ckpt \
   --split test
 
-# benchmark inference (saves JSON under results/*cpu_eval.json)
+# бенчмарк на CPU (сохраняет JSON в results/*cpu_eval.json)
 python scripts/compare_cpu_metrics.py \
   --inputs "results/*cpu_eval.json" \
   --baseline optuna_best_fp32
 ```
 
-The evaluation CLI covers accuracy/F1/ROC-AUC/confusion matrix on any split. CPU benchmarking notebooks/scripts (see `results/*cpu_eval.json`) additionally log:
+CLI `evaluate` считает accuracy / F1 / ROC‑AUC / confusion matrix для любого сплита. CPU‑бенчмарки (`results/*cpu_eval.json`) дополнительно содержат:
 
-- total samples & wall-clock time,
-- throughput (samples/s),
-- average & median per-sample latency.
+- общее число примеров и затраченное время,
+- пропускную способность (samples/s),
+- среднюю и медианную латентность на пример.
 
----
+### Экспорт в ONNX и бенчмарк ONNXRuntime
 
-## Optuna NAS & Quantization Configs
+Экспорт обученных чекпоинтов в ONNX и бенчмарк через ONNXRuntime на CPU:
 
-- `scripts/optuna_lstm_nas.py` sweeps over `hidden_dim`, `num_layers`, `embed_dim`, `dropout`, `seq_len`, `batch_size`, `lr`, `weight_decay`, `bidirectional`. It writes the best-trial config to `results/optuna/lstm_nas_best_config_<timestamp>.yaml`, which we reuse for the high-accuracy FP32 teacher.
-- Quantization configs live under `configs/quant_*.yaml` and only override the `quantization` block plus any method-specific options (e.g., `alpha_init`, `qdrop_p`, `quantize_embedding`). Every strategy plugs into the same `SentimentLSTM` forward path via the adapter classes in `quant_experiments/quant/`.
+```bash
+# экспорт всех моделей, для которых есть *cpu_eval.json (в onnx_exports/)
+python scripts/export_all_to_onnx.py
 
----
+# бенчмарк ONNXRuntime на CPU (запишет results/*_onnx_cpu_eval.json)
+python scripts/onnx_cpu_eval.py \
+  --inputs "results/*cpu_eval.json" \
+  --split test \
+  --onnx-dir onnx_exports
+```
 
-## CPU Benchmark Results (test split, IMDB)
+Зависимости ONNX‑стека (нужно поставить один раз):
 
-Measured on the cached HF dataset with `num_workers=0` to avoid sandbox restrictions. Throughput is in samples/second; latency is average per sample.
+```bash
+pip install onnx onnxscript onnxruntime
+```
 
-| Model               | Method    | Accuracy | F1     | ROC-AUC | Loss   | Throughput (req/s) | Avg Latency (ms) |
-|---------------------|-----------|---------:|-------:|--------:|-------:|-------------------:|-----------------:|
-| `optuna_best_fp32`  | –         | 0.8698   | 0.8664 | 0.9425  | 0.3888 | 188.28             | 5.17             |
-| `baseline_fp32` (1-layer) | –   | 0.8398   | 0.8390 | 0.9092  | 0.5654 | 624.79             | 1.48             |
-| `lsq_qat`           | LSQ       | 0.8400   | 0.8429 | 0.8628  | 0.5620 | 604.26             | 1.53             |
-| `pact_qat`          | PACT      | 0.8465   | 0.8453 | 0.9168  | 0.6874 | 541.05             | 1.74             |
-| `apot_qat`          | APoT      | 0.8450   | 0.8457 | 0.9187  | 0.4625 | 642.07             | 1.45             |
-| `qdrop_qat`         | QDrop     | 0.8431   | 0.8426 | 0.9143  | 0.6786 | 619.34             | 1.51             |
-| `adaround_ptq`      | AdaRound  | 0.8397   | 0.8389 | 0.9092  | 0.5654 | 636.18             | 1.46             |
+Сводку по ONNX‑бенчмарку можно собрать тем же скриптом, что и для PyTorch:
 
-> Source files: `results/*cpu_eval.json`, aggregated via `scripts/compare_cpu_metrics.py` (outputs `results/cpu_metrics_summary.csv` + `.md`).
-
-Key takeaways:
-
-- Optuna’s 3-layer FP32 model delivers the best accuracy/F1 but is ~3× slower on CPU than the quantized variants; use it as the teacher/reference.
-- APoT and AdaRound achieve the best speed/accuracy balance (≤1.5 ms per sample at ~0.845 accuracy).
-- All INT8 models keep throughput >540 req/s, offering ~3.0–3.5× speedups over the heavy FP32 model.
+```bash
+python scripts/compare_cpu_metrics.py \
+  --inputs "results/*onnx_cpu_eval.json" \
+  --baseline optuna_best_fp32
+```
 
 ---
 
-## Scripts Cheat Sheet
+## Таблица 1. Результаты бенчмарка на CPU (PyTorch, тест IMDB)
 
-| Script | Purpose |
-|--------|---------|
-| `scripts/run_all.sh` | Sequentially trains baseline + all quant configs (edit dataset paths beforehand). |
-| `scripts/optuna_lstm_nas.py` | Runs Optuna NAS/Hyperparameter sweep; saves best config & per-trial logs. |
-| `scripts/optuna_lstm_quant.py` | Optuna search focused on quantization hyper-parameters. |
-| `scripts/export_results.py` | Collates `results/*.json` metrics, produces CSV/JSON summaries and plots. |
-| `scripts/compare_cpu_metrics.py` | Reads `*cpu_eval.json`, computes deltas vs. baseline, exports CSV/Markdown, prints aligned table. |
+Измерения сделаны на кэшированном HF‑датасете с `num_workers=0` (чтобы избежать ограничений окружения). Пропускная способность — в запросах/сек, латентность — средняя по одному примеру.
+
+| Модель                | Метод    | Accuracy | F1     | ROC-AUC | Loss   | Throughput (req/s) | Avg latency (ms) |
+|-----------------------|----------|---------:|-------:|--------:|-------:|-------------------:|-----------------:|
+| `optuna_best_fp32`    | –        | 0.8698   | 0.8664 | 0.9425  | 0.3888 | 188.28             | 5.17             |
+| `baseline_fp32` (1‑слойная) | –  | 0.8398   | 0.8390 | 0.9092  | 0.5654 | 624.79             | 1.48             |
+| `lsq_qat`             | LSQ      | 0.8400   | 0.8429 | 0.8628  | 0.5620 | 604.26             | 1.53             |
+| `pact_qat`            | PACT     | 0.8465   | 0.8453 | 0.9168  | 0.6874 | 541.05             | 1.74             |
+| `apot_qat`            | APoT     | 0.8450   | 0.8457 | 0.9187  | 0.4625 | 642.07             | 1.45             |
+| `qdrop_qat`           | QDrop    | 0.8431   | 0.8426 | 0.9143  | 0.6786 | 619.34             | 1.51             |
+| `adaround_ptq`        | AdaRound | 0.8397   | 0.8389 | 0.9092  | 0.5654 | 636.18             | 1.46             |
+
+Источник: `results/*cpu_eval.json`, агрегировано скриптом `scripts/compare_cpu_metrics.py` (он же пишет `results/cpu_metrics_summary.csv` и `.md`).
+
+Краткие выводы:
+
+- Лучший FP32‑учитель (3‑слойный LSTM от Optuna) даёт максимальные accuracy/F1, но ~в 3 раза медленнее на CPU по сравнению с лёгкими вариантами; его удобно использовать как эталон.
+- APoT и AdaRound показывают лучший компромисс точность/скорость (≤1.5 мс на пример при accuracy ~0.845).
+- Все INT8‑варианты дают >540 req/s, т.е. ускорение ~3–3.5× относительно тяжёлой FP32‑модели.
 
 ---
 
-## Docker (optional)
+## Таблица 2. Результаты бенчмарка на CPU (ONNXRuntime, тест IMDB)
 
-Build a reproducible environment that bundles CUDA/cuDNN (or CPU-only) plus the required Python stack:
+Та же выборка IMDB, но инференс выполняется через ONNXRuntime (CPUExecutionProvider) по экспортированным ONNX‑моделям.
+
+| Модель                | Метод    | Accuracy | F1     | ROC-AUC | Loss   | Throughput (req/s) | Avg latency (ms) |
+|-----------------------|----------|---------:|-------:|--------:|-------:|-------------------:|-----------------:|
+| `optuna_best_fp32`    | –        | 0.8648   | 0.8594 | 0.9160  | 0.5728 | 268.57             | 3.442            |
+| `baseline_fp32`       | –        | 0.8415   | 0.8391 | 0.8971  | 0.7224 | 1161.98            | 0.654            |
+| `lsq_qat`             | LSQ      | 0.8333   | 0.8404 | 0.8613  | 1.6763 | 1229.61            | 0.619            |
+| `pact_qat`            | PACT     | 0.8456   | 0.8437 | 0.8830  | 0.7108 | 1238.58            | 0.621            |
+| `apot_qat`            | APoT     | 0.8440   | 0.8445 | 0.8827  | 0.6078 | 1134.63            | 0.665            |
+| `qdrop_qat`           | QDrop    | 0.8452   | 0.8440 | 0.8703  | 0.5651 | 1166.55            | 0.652            |
+| `adaround_ptq`        | AdaRound | 0.8414   | 0.8390 | 0.8971  | 0.7225 | 1164.05            | 0.648            |
+
+Источник: `results/*onnx_cpu_eval.json`, агрегировано тем же `scripts/compare_cpu_metrics.py` (см. `results/cpu_metrics_summary.csv` и `.md` при запуске с `--inputs "results/*onnx_cpu_eval.json"`).
+
+Наблюдения:
+
+- ONNXRuntime‑инференс для лёгких моделей (`baseline_fp32`, QAT/ PTQ‑варианты) даёт сходную точность и немного лучшую латентность, чем нативный PyTorch.
+- Для тяжёлого FP32‑учителя ONNXRuntime ускоряет инференс (3.44 мс против ~5.17 мс в PyTorch), сохраняя близкие метрики качества.
+
+---
+
+## Сводка по скриптам
+
+| Скрипт | Назначение |
+|--------|-----------|
+| `scripts/run_all.sh` | Последовательно обучает baseline и все квант‑конфиги (предварительно поправьте пути к датасету). |
+| `scripts/optuna_lstm_nas.py` | Optuna‑поиск архитектуры LSTM и гиперпараметров; сохраняет лучший конфиг и логи по трекам. |
+| `scripts/optuna_lstm_quant.py` | Optuna‑поиск гиперпараметров квантизации. |
+| `scripts/export_results.py` | Собирает `results/*.json` в CSV/JSON‑сводку и строит графики. |
+| `scripts/compare_cpu_metrics.py` | Читает `*cpu_eval.json`, считает дельты к baseline, пишет CSV/Markdown и печатает таблицу. |
+| `scripts/export_all_to_onnx.py` | Экспортирует все модели с `*cpu_eval.json` в `onnx_exports/<run_name>.onnx`. |
+| `scripts/onnx_cpu_eval.py` | Бенчмаркает ONNX‑модели на CPU и сохраняет `*_onnx_cpu_eval.json`, совместимые с `compare_cpu_metrics.py`. |
+
+---
+
+## Docker (опционально)
+
+Можно собрать Docker‑образ с нужной версией CUDA/cuDNN (или CPU‑only) и полным Python‑стеком:
 
 ```bash
 docker build -t lstm-quant:latest -f docker/Dockerfile .
@@ -167,15 +214,32 @@ docker run --rm -it -v "$(pwd)":/workspace lstm-quant:latest \
   python -m quant_experiments.train --config configs/quant_lsq.yaml
 ```
 
-Mount `data/` if you use local CSVs. The container already installs all dependencies and exposes `./runs` and `./results` back to the host via bind mount.
+Если используете локальные CSV‑файлы, смонтируйте директорию `data/`. Контейнер пробрасывает `./runs` и `./results` обратно на хост через bind‑mount.
 
 ---
 
-## Reproducibility Notes
+## Заметки о воспроизводимости
 
-- RNG control: `experiment.seed` applies to Python, NumPy, and Torch; `experiment.deterministic: true` disables cuDNN benchmarking.
-- Tokenizer persistence: saved at train time, reloaded when evaluating to ensure identical vocab mappings.
-- Gradients: `training.grad_clip` (default 1.0) stabilizes QAT training.
-- ClearML: set `logging.backend: clearml` and populate `logging.clearml` to mirror runs to a server (falls back gracefully if the package/server is missing).
+- Управление случайностью: `experiment.seed` фиксирует сиды Python, NumPy и Torch; `experiment.deterministic: true` выключает cuDNN‑benchmarking.
+- Токенизатор сохраняется при обучении и подхватывается при оценке, чтобы словарь и индексация совпадали.
+- Градиенты: `training.grad_clip` (по умолчанию 1.0) стабилизирует обучение квантованных моделей (QAT).
+- ClearML: задайте `logging.backend: clearml` и заполните `logging.clearml`, чтобы логировать запуски на сервер ClearML (если пакет или сервер отсутствуют — код отработает без падения).
 
 ---
+
+## Репозиторий и публикация на GitHub
+
+После того как вы получили нужные результаты (чекпоинты в `runs/`, метрики в `results/`), можно инициализировать Git и выложить код:
+
+```bash
+git init
+git add .
+git commit -m "Initial commit: LSTM quantization pipeline"
+git remote add origin git@github.com:<username>/<project>.git
+git branch -M main
+git push -u origin main
+```
+
+---
+
+Вопросы, идеи по улучшению или новые эксперименты — открывайте issue или правьте конфиги/скрипты и заново прогоняйте пайплайн бенчмарков через `scripts/compare_cpu_metrics.py`. Удачной квантизации!
